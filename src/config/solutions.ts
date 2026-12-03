@@ -29,6 +29,10 @@ export type Solution = {
   icon: LucideIcon;
   /** Exibir em destaque na página inicial. */
   featured: boolean;
+  /** O que a solução envolve (escopo de trabalho, sem marcas ou números). */
+  includes: string[];
+  /** Soluções com as quais esta se conecta diretamente. */
+  related: SolutionSlug[];
 };
 
 export const solutions: readonly Solution[] = [
@@ -39,6 +43,8 @@ export const solutions: readonly Solution[] = [
     description: "Organize vendas e atendimento com processos preparados para a rotina da operação.",
     icon: ShoppingCart,
     featured: true,
+    includes: ["Mapeamento do fluxo de venda e atendimento", "Configuração de cadastros, regras e rotinas", "Automação de tarefas repetitivas do caixa e da retaguarda"],
+    related: ["gestao-pdv", "integracao"],
   },
   {
     slug: "gestao-pdv",
@@ -47,6 +53,8 @@ export const solutions: readonly Solution[] = [
     description: "Conecte registro de vendas, gestão e informações comerciais em uma visão integrada.",
     icon: MonitorCog,
     featured: true,
+    includes: ["Sistema de gestão e frente de caixa", "Cadastro de produtos, preços e formas de pagamento", "Relatórios de venda para acompanhar a operação"],
+    related: ["automacao-comercial", "equipamentos"],
   },
   {
     slug: "integracao",
@@ -55,6 +63,8 @@ export const solutions: readonly Solution[] = [
     description: "Reduza retrabalho conectando sistemas e fluxos que precisam compartilhar dados.",
     icon: Cable,
     featured: true,
+    includes: ["Levantamento de sistemas e fluxos que precisam trocar dados", "Integração entre PDV, produção, pagamento e gestão", "Redução de redigitação e conferências manuais"],
+    related: ["gestao-pdv", "infraestrutura"],
   },
   {
     slug: "equipamentos",
@@ -63,6 +73,8 @@ export const solutions: readonly Solution[] = [
     description: "Seleção e configuração de equipamentos coerentes com a operação do negócio.",
     icon: Cpu,
     featured: false,
+    includes: ["Indicação de equipamentos adequados ao processo", "Instalação e configuração de periféricos", "Integração dos equipamentos ao sistema"],
+    related: ["gestao-pdv", "implantacao"],
   },
   {
     slug: "infraestrutura",
@@ -71,6 +83,8 @@ export const solutions: readonly Solution[] = [
     description: "Estruture conectividade, rede e recursos para uma operação mais estável.",
     icon: Network,
     featured: true,
+    includes: ["Rede e conectividade do ponto de venda", "Organização dos pontos de rede e alimentação", "Base preparada para os horários de maior movimento"],
+    related: ["integracao", "suporte"],
   },
   {
     slug: "implantacao",
@@ -79,6 +93,8 @@ export const solutions: readonly Solution[] = [
     description: "Planejamento e implantação considerando processos, equipe e ambiente real.",
     icon: Rocket,
     featured: false,
+    includes: ["Planejamento da implantação com a rotina da operação", "Instalação, configuração e testes no ambiente real", "Entrada em operação acompanhada"],
+    related: ["treinamento", "equipamentos"],
   },
   {
     slug: "treinamento",
@@ -87,6 +103,8 @@ export const solutions: readonly Solution[] = [
     description: "Preparação prática para que a equipe utilize os recursos disponíveis com segurança.",
     icon: GraduationCap,
     featured: false,
+    includes: ["Treinamento prático por função", "Material de apoio para a rotina", "Reforço quando entram novas pessoas ou recursos"],
+    related: ["implantacao", "suporte"],
   },
   {
     slug: "suporte",
@@ -95,6 +113,8 @@ export const solutions: readonly Solution[] = [
     description: "Apoio técnico para manter a operação organizada e resolver necessidades da rotina.",
     icon: Headphones,
     featured: false,
+    includes: ["Canal de suporte para dúvidas e ocorrências", "Ajustes conforme a operação muda", "Acompanhamento depois da implantação"],
+    related: ["treinamento", "infraestrutura"],
   },
 ];
 

@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, LoaderCircle, TriangleAlert } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { useForm, type FieldError, type UseFormRegisterReturn } from "react-hook-form";
+import { useForm, type DefaultValues, type FieldError, type UseFormRegisterReturn } from "react-hook-form";
 import { submitContact } from "@/app/contato/actions";
 import { buttonClasses } from "@/components/ui/button-link";
 import {
@@ -14,9 +14,13 @@ import {
   type ContactInput,
   type ContactResult,
 } from "@/lib/contact-schema";
+import type { ContactPrefill } from "@/lib/contact-prefill";
 import { cn } from "@/lib/cn";
 
-type ContactFormProps = { fallbackHref: string | null; fallbackLabel: string | null };
+type ContactFormProps = { fallbackHref: string | null; fallbackLabel: string | null; prefill?: ContactPrefill };
+
+/* Selects começam em "" (opção "Selecione"); o schema rejeita esse valor no envio. */
+const emptyValues = { name: "", company: "", email: "", phone: "", segment: "", need: "", message: "", website: "" } as unknown as DefaultValues<ContactInput>;
 
 const controlClasses =
   "w-full rounded-[4px] border border-line bg-white text-base font-normal text-ink outline-none transition-[border-color,box-shadow] focus:border-brand-violet focus:shadow-[0_0_0_3px_rgb(74_0_168/0.1)] aria-[invalid=true]:border-danger";
@@ -49,7 +53,7 @@ function Field({ name, label, error, className, children }: FieldProps) {
 
 function Select({ options, registration, ...props }: { options: string[]; registration: UseFormRegisterReturn; id: string }) {
   return (
-    <select {...registration} {...props} defaultValue="" className={cn(controlClasses, "h-12 px-3")}>
+    <select {...registration} {...props} className={cn(controlClasses, "h-12 px-3")}>
       <option value="" disabled>
         Selecione
       </option>
@@ -69,7 +73,7 @@ const resultMessages: Record<Exclude<ContactResult["status"], "invalid">, string
   error: "Não foi possível enviar agora. Seus dados não foram enviados; tente novamente.",
 };
 
-export function ContactForm({ fallbackHref, fallbackLabel }: ContactFormProps) {
+export function ContactForm({ fallbackHref, fallbackLabel, prefill }: ContactFormProps) {
   const [result, setResult] = useState<ContactResult | null>(null);
   const {
     register,
@@ -77,7 +81,11 @@ export function ContactForm({ fallbackHref, fallbackLabel }: ContactFormProps) {
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<ContactInput>({ resolver: zodResolver(contactSchema), mode: "onTouched" });
+  } = useForm<ContactInput>({
+    resolver: zodResolver(contactSchema),
+    mode: "onTouched",
+    defaultValues: { ...emptyValues, ...prefill },
+  });
 
   async function onSubmit(data: ContactInput) {
     setResult(null);
@@ -93,7 +101,7 @@ export function ContactForm({ fallbackHref, fallbackLabel }: ContactFormProps) {
       }
       return;
     }
-    if (response.status === "success") reset();
+    if (response.status === "success") reset(emptyValues);
     setResult(response);
   }
 

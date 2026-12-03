@@ -29,3 +29,23 @@ export const methodology: readonly { title: string; description: string }[] = [
   { title: "Treinamento", description: "Equipe preparada para usar os recursos no dia a dia." },
   { title: "Acompanhamento", description: "Suporte e ajustes conforme a operação evolui." },
 ];
+
+/**
+ * Textos institucionais. `null` = pendente (não inventar).
+ * `draft: true` = redação sugerida, precisa de aprovação da empresa antes de publicar.
+ */
+export const institutional: {
+  history: string | null;
+  purpose: { text: string; draft: boolean };
+  vision: { text: string; draft: boolean };
+} = {
+  history: null,
+  purpose: {
+    text: "Conectar tecnologia, processos e pessoas para que operações comerciais funcionem com mais clareza, eficiência e segurança.",
+    draft: true,
+  },
+  vision: {
+    text: "Ser reconhecida como a integradora de referência para operações de food service e varejo que querem crescer com tecnologia bem implantada.",
+    draft: true,
+  },
+};
