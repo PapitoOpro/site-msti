@@ -45,7 +45,7 @@ export default function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <aside>
             <Eyebrow>Canais de atendimento</Eyebrow>
-            <h2 className="mt-3 mb-4 text-4xl font-bold tracking-[-0.04em]">Como podemos ajudar</h2>
+            <h2 className="type-display mt-3 mb-4 text-4xl">Como podemos ajudar</h2>
             <p className="leading-relaxed text-body">
               Escolha o tipo de necessidade e compartilhe as informações disponíveis. Retornaremos pelo canal informado.
             </p>

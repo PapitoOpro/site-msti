@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: /Conectamos tecnologia/ },
+  { path: "/", heading: /Tecnologia que conecta negócios/ },
   { path: "/solucoes", heading: /Tudo conectado/ },
   { path: "/segmentos", heading: /ritmo de cada operação/ },
   { path: "/empresa", heading: /Conectar tecnologia/ },

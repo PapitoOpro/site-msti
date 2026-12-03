@@ -27,7 +27,7 @@ export default function CompanyPage() {
         <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-20">
           <div>
             <Eyebrow>Propósito</Eyebrow>
-            <h2 className="mt-3.5 max-w-[520px] text-[clamp(2.25rem,5vw,3.625rem)] leading-[1.05] font-bold tracking-[-0.05em]">
+            <h2 className="type-display mt-3.5 max-w-[520px] text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02]">
               Transformar complexidade em soluções claras.
             </h2>
           </div>
