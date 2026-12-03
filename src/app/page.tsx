@@ -1,105 +1,172 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Network } from "lucide-react";
+import { ArrowRight, LifeBuoy } from "lucide-react";
 import { CtaBanner } from "@/components/cta-banner";
+import { MethodologySteps } from "@/components/home/methodology-steps";
+import { OperationMap } from "@/components/home/operation-map";
+import { SegmentsCarousel } from "@/components/home/segments-carousel";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
-import { segments } from "@/config/segments";
-import { featuredSolutions } from "@/config/solutions";
+import { Section, SectionHeading } from "@/components/ui/section";
+import { differentials } from "@/config/company";
+import { ecosystemLayers } from "@/config/ecosystem";
+import { partners } from "@/config/partners";
+import { getSolution } from "@/config/solutions";
 
-const ecosystemPositions = [
-  "top-4 left-1/2 -translate-x-1/2",
-  "top-1/2 right-2 -translate-y-1/2",
-  "bottom-4 left-1/2 -translate-x-1/2",
-  "top-1/2 left-2 -translate-y-1/2",
-];
+function Hero() {
+  return (
+    <section aria-labelledby="hero-titulo" className="border-b border-line bg-ice/60">
+      <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-24">
+        <div>
+          <h1 id="hero-titulo" className="type-display text-[clamp(3rem,7.2vw,5.75rem)] leading-[0.94] tracking-[-0.03em]">
+            Tecnologia que conecta negócios.
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-body sm:text-xl">
+            Sistemas, equipamentos, infraestrutura e serviços integrados em um só fluxo, do atendimento à gestão. Para food
+            service, fast food e varejo.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/contato">
+              Conversar sobre minha operação <ArrowRight size={18} aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="/solucoes" variant="secondary">
+              Ver soluções
+            </ButtonLink>
+          </div>
+        </div>
+        <OperationMap />
+      </Container>
+    </section>
+  );
+}
+
+function SolutionLayers() {
+  return (
+    <Section labelledBy="camadas-titulo">
+      <SectionHeading
+        id="camadas-titulo"
+        title="Um parceiro para todas as camadas da operação."
+        description="Cada camada depende da outra. Por isso tratamos processos, sistemas, equipamentos e infraestrutura como um projeto só."
+      />
+      <div>
+        <div className="border-t border-line">
+          {ecosystemLayers.map((layer) => (
+            <div key={layer.title} className="grid gap-4 border-b border-line py-6 md:grid-cols-[13rem_1fr] md:gap-8">
+              <div>
+                <h3 className="type-display text-2xl">{layer.title}</h3>
+                <p className="mt-1 text-sm text-body">{layer.description}</p>
+              </div>
+              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
+                {layer.solutions.map((slug) => {
+                  const solution = getSolution(slug);
+                  return (
+                    <li key={slug}>
+                      <Link href={`/solucoes#${slug}`} className="group flex gap-3">
+                        <solution.icon className="mt-0.5 size-5 shrink-0 text-brand-violet" aria-hidden="true" />
+                        <span>
+                          <span className="font-semibold group-hover:text-brand-violet group-hover:underline">{solution.title}</span>
+                          <span className="mt-1 block text-[15px] leading-relaxed text-body">{solution.description}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link
+          href="/solucoes#suporte"
+          className="group mt-4 flex items-start gap-4 border border-brand-violet/25 bg-ice p-6 md:grid md:grid-cols-[13rem_1fr] md:items-center md:gap-8"
+        >
+          <span className="flex items-center gap-3">
+            <LifeBuoy className="size-6 shrink-0 text-brand-violet" aria-hidden="true" />
+            <span className="type-display text-xl group-hover:text-brand-violet">Suporte e acompanhamento</span>
+          </span>
+          <span className="hidden text-body md:block">
+            Atravessa todas as camadas: presente na implantação, no treinamento e depois que a operação está rodando.
+          </span>
+        </Link>
+      </div>
+    </Section>
+  );
+}
+
+function Differentials() {
+  return (
+    <Section labelledBy="diferenciais-titulo">
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <SectionHeading id="diferenciais-titulo" title="O jeito de trabalhar também é parte da solução." className="mb-0" />
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {differentials.map((item) => (
+            <div key={item.title} className="border-t-2 border-brand-violet pt-5">
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 leading-relaxed text-body">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function Methodology() {
+  return (
+    <section aria-labelledby="metodologia-titulo" className="bg-brand-indigo py-18 text-white sm:py-26">
+      <Container>
+        <div className="mb-14 max-w-[680px]">
+          <h2 id="metodologia-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
+            Do diagnóstico ao acompanhamento.
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-white/75">
+            Um processo claro para a tecnologia entrar na operação sem atrapalhar a rotina.
+          </p>
+        </div>
+        <MethodologySteps />
+      </Container>
+    </section>
+  );
+}
+
+function Partners() {
+  return (
+    <Section labelledBy="parceiros-titulo">
+      <SectionHeading id="parceiros-titulo" title="Parceiros e tecnologias." className="mb-8" />
+      {partners.length > 0 ? (
+        <ul className="grid grid-cols-2 items-center gap-8 sm:grid-cols-3 lg:grid-cols-6">
+          {partners.map((partner) => (
+            <li key={partner.name} className="flex justify-center">
+              <Image src={partner.logo} alt={partner.name} width={140} height={48} className="h-10 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="border border-dashed border-mist p-6 text-body">
+          <strong className="text-ink">Pendente:</strong> os logotipos de parceiros e tecnologias serão exibidos aqui após confirmação das parcerias.
+        </p>
+      )}
+    </Section>
+  );
+}
 
 export default function Home() {
   return (
     <main>
-      <section className="overflow-hidden bg-[linear-gradient(135deg,#fbfaff_0%,#f5f3fa_58%,#eee7fa_100%)]">
-        <Container className="grid items-center gap-5 pt-14 pb-10 lg:min-h-[660px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-0">
-          <div>
-            <Eyebrow>Tecnologia integrada</Eyebrow>
-            <h1 className="mt-4 mb-6 max-w-[760px] text-[clamp(2.75rem,6vw,4.875rem)] leading-[0.98] font-bold tracking-[-0.065em]">
-              Conectamos tecnologia para seu negócio <span className="text-brand-violet">avançar.</span>
-            </h1>
-            <p className="max-w-[610px] text-base leading-relaxed text-body sm:text-lg">
-              Sistemas, equipamentos, infraestrutura e suporte trabalhando juntos para tornar sua operação mais eficiente.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contato">
-                Conversar sobre minha operação <ArrowRight size={18} aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="/solucoes" variant="secondary">
-                Conhecer soluções
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div
-            role="img"
-            aria-label="Ecossistema: gestão, integração, equipamentos e PDV conectados à sua operação"
-            className="relative mx-auto aspect-square w-full max-w-[480px] rounded-full border border-brand-violet/10 bg-[radial-gradient(circle,rgb(184_28_255/0.1)_0_20%,rgb(74_0_168/0.07)_21%_42%,transparent_43%)]"
-          >
-            <span aria-hidden="true" className="absolute inset-[12%] rounded-full border border-brand-violet/12" />
-            <span aria-hidden="true" className="absolute inset-[23%] rounded-full border border-brand-violet/12" />
-            <div className="absolute top-1/2 left-1/2 z-10 grid size-30 -translate-1/2 place-content-center justify-items-center gap-2 rounded-full bg-[linear-gradient(145deg,var(--color-brand-violet),var(--color-brand-indigo))] text-white shadow-[0_24px_60px_rgb(38_0_89/0.22)] sm:size-38">
-              <Network size={32} aria-hidden="true" />
-              <strong className="text-sm">Sua operação</strong>
-            </div>
-            {featuredSolutions.slice(0, 4).map((solution, index) => (
-              <div
-                key={solution.slug}
-                aria-hidden="true"
-                className={`absolute z-10 grid size-22 place-content-center justify-items-center gap-1.5 rounded-full border border-brand-violet/12 bg-white/95 text-center text-[11px] font-semibold shadow-[0_14px_35px_rgb(38_0_89/0.09)] sm:size-28 sm:text-xs ${ecosystemPositions[index]}`}
-              >
-                <solution.icon className="size-5 text-brand-violet sm:size-6" />
-                <span className="px-2 leading-tight">{solution.shortTitle}</span>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <Section labelledBy="ecossistema-titulo">
-        <SectionHeading id="ecossistema-titulo" eyebrow="Ecossistema integrado" title="Uma solução completa começa pelas conexões certas." />
-        <div className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-          {featuredSolutions.map((solution, index) => (
-            <article key={solution.slug} className="relative min-h-60 border-b border-line px-6 py-7 sm:border-r sm:[&:nth-child(odd)]:border-l lg:border-b-0 lg:[&:first-child]:border-l lg:[&:nth-child(3)]:border-l-0">
-              <span className="text-xs text-body">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-12 mb-3 text-xl font-bold">{solution.title}</h3>
-              <p className="pr-10 leading-relaxed text-body">{solution.description}</p>
-              <Link
-                href="/solucoes"
-                aria-label={`Ver ${solution.title}`}
-                className="absolute right-6 bottom-6 grid size-10 place-items-center rounded-full border border-line transition-colors hover:border-brand-violet hover:text-brand-violet"
-              >
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </article>
-          ))}
-        </div>
+      <Hero />
+      <SolutionLayers />
+      <Section tone="ice" labelledBy="segmentos-titulo" className="overflow-hidden">
+        <SectionHeading
+          id="segmentos-titulo"
+          title="Cada operação tem o seu ritmo."
+          description="Food service e fast food são o nosso foco, com a mesma abordagem integrada para o varejo."
+          className="mb-0"
+        />
+        <SegmentsCarousel />
       </Section>
-
-      <Section tone="ice" labelledBy="segmentos-titulo">
-        <SectionHeading id="segmentos-titulo" eyebrow="Segmentos" title="Tecnologia adaptada ao ritmo de cada operação." />
-        <div className="grid gap-4 lg:grid-cols-3">
-          {segments.map((segment) => (
-            <Link
-              key={segment.slug}
-              href="/segmentos"
-              className="group min-h-70 border border-line bg-white p-8 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-brand-violet/35"
-            >
-              <segment.icon className="size-8 text-brand-violet" aria-hidden="true" />
-              <h3 className="mt-16 mb-3 text-2xl font-bold">{segment.title}</h3>
-              <p className="leading-relaxed text-body">{segment.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <CtaBanner eyebrow="Vamos conversar" title="Qual desafio sua operação precisa resolver?" label="Falar com um especialista" />
+      <Differentials />
+      <Methodology />
+      <Partners />
+      <CtaBanner eyebrow="Próximo passo" title="Conte como a sua operação funciona hoje." label="Conversar sobre minha operação" />
     </main>
   );
 }

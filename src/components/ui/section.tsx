@@ -24,7 +24,7 @@ export function Section({ children, tone = "white", className, id, labelledBy }:
 
 type SectionHeadingProps = {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   className?: string;
@@ -33,11 +33,11 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, eyebrow, title, description, className }: SectionHeadingProps) {
   return (
     <div className={cn("mb-11 max-w-[680px]", className)}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 id={id} className="mt-3 text-[clamp(2rem,4vw,3.375rem)] leading-[1.06] font-bold tracking-[-0.045em]">
+      {eyebrow ? <Eyebrow className="mb-3">{eyebrow}</Eyebrow> : null}
+      <h2 id={id} className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
         {title}
       </h2>
-      {description ? <p className="mt-5 text-lg leading-relaxed text-body">{description}</p> : null}
+      {description ? <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-body">{description}</p> : null}
     </div>
   );
 }
