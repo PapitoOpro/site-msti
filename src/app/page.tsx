@@ -25,7 +25,7 @@ function Hero() {
             Sistemas, equipamentos, infraestrutura e serviços integrados em um só fluxo, do atendimento à gestão. Para food
             service, fast food e varejo.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href="/contato">
               Conversar sobre minha operação <ArrowRight size={18} aria-hidden="true" />
             </ButtonLink>
