@@ -49,3 +49,10 @@ next-env.d.ts
 
 # handoff
 .claude/handoff/
+
+# ferramentas de IA locais (motion-ai)
+.claude/skills/
+.claude/agents/
+.mcp.json
+.copilot/
+.gemini/
