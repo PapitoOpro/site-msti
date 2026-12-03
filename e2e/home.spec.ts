@@ -34,5 +34,18 @@ test("respeita movimento reduzido", async ({ browser }) => {
   // Sem animação, as linhas do mapa já começam desenhadas.
   const firstPath = page.locator('[role="group"] svg path').first();
   await expect(firstPath).not.toHaveAttribute("stroke-dasharray", /0px/);
+  // Etapas da metodologia visíveis sem depender de rolagem.
+  const steps = page.locator("ol.group\\/steps > li");
+  await expect(steps).toHaveCount(5);
+  for (const step of await steps.all()) await expect(step).toHaveCSS("opacity", "1");
   await context.close();
+});
+
+test("metodologia aparece ao rolar até a seção", async ({ page }) => {
+  await page.goto("/");
+  const steps = page.locator("ol.group\\/steps");
+  await expect(steps).toHaveAttribute("data-state", "pending");
+  await steps.scrollIntoViewIfNeeded();
+  await expect(steps).toHaveAttribute("data-state", "revealed");
+  await expect(steps.locator("li").last()).toHaveCSS("opacity", "1");
 });
