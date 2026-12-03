@@ -50,3 +50,16 @@ test("robots e sitemap usam a URL configurada", async ({ request, baseURL }) => 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const route of routes) expect(sitemap).toContain(`<loc>${new URL(route.path, baseURL).toString()}</loc>`);
 });
+
+test("ícone e imagem de compartilhamento gerados", async ({ page, request }) => {
+  await page.goto("/solucoes");
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(ogImage).toMatch(/opengraph-image/);
+  const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  expect(icon).toMatch(/icon/);
+  for (const url of [new URL(ogImage ?? "").pathname, icon ?? ""]) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
+  }
+});

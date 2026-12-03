@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 export type ButtonVariant = "primary" | "secondary" | "light";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[var(--radius-card)] px-5 py-3 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex min-h-12 items-center whitespace-nowrap justify-center gap-2.5 rounded-[var(--radius-card)] px-5 py-3 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-brand-violet text-white hover:bg-brand-indigo",
