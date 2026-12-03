@@ -5,7 +5,7 @@
 export const differentials: readonly { title: string; description: string }[] = [
   {
     title: "Um responsável pela integração",
-    description: "Sistemas, equipamentos e rede tratados em conjunto, sem a operação ficar no meio de vários fornecedores.",
+    description: "Sistemas, equipamentos e rede tratados em conjunto, com um único ponto de contato para a operação.",
   },
   {
     title: "Processo antes do equipamento",
