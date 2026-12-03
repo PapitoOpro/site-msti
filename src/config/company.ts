@@ -8,8 +8,8 @@ export const differentials: readonly { title: string; description: string }[] = 
     description: "Sistemas, equipamentos e rede tratados em conjunto, sem a operação ficar no meio de vários fornecedores.",
   },
   {
-    title: "Processo antes do equipamento",
-    description: "Primeiro entendemos como a operação funciona; depois indicamos a tecnologia que faz sentido para ela.",
+    title: "Mais de um sistema, a escolha certa",
+    description: "Trabalhamos com diferentes sistemas: primeiro entendemos a operação, depois indicamos o que se encaixa nela.",
   },
   {
     title: "Implantação no ambiente real",

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, LifeBuoy } from "lucide-react";
 import { CtaBanner } from "@/components/cta-banner";
@@ -10,7 +9,6 @@ import { Container } from "@/components/ui/container";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { differentials } from "@/config/company";
 import { ecosystemLayers } from "@/config/ecosystem";
-import { partners } from "@/config/partners";
 import { getSolution } from "@/config/solutions";
 
 function Hero() {
@@ -128,27 +126,6 @@ function Methodology() {
   );
 }
 
-function Partners() {
-  return (
-    <Section labelledBy="parceiros-titulo">
-      <SectionHeading id="parceiros-titulo" title="Parceiros e tecnologias." className="mb-8" />
-      {partners.length > 0 ? (
-        <ul className="grid grid-cols-2 items-center gap-8 sm:grid-cols-3 lg:grid-cols-6">
-          {partners.map((partner) => (
-            <li key={partner.name} className="flex justify-center">
-              <Image src={partner.logo} alt={partner.name} width={140} height={48} className="h-10 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="border border-dashed border-mist p-6 text-body">
-          <strong className="text-ink">Pendente:</strong> os logotipos de parceiros e tecnologias serão exibidos aqui após confirmação das parcerias.
-        </p>
-      )}
-    </Section>
-  );
-}
-
 export default function Home() {
   return (
     <main>
@@ -165,7 +142,6 @@ export default function Home() {
       </Section>
       <Differentials />
       <Methodology />
-      <Partners />
       <CtaBanner eyebrow="Próximo passo" title="Conte como a sua operação funciona hoje." label="Conversar sobre minha operação" />
     </main>
   );
