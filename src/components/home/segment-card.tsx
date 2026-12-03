@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Segment } from "@/config/segments";
+import { segmentHref, type Segment } from "@/config/segments";
 
 export function SegmentCard({ segment }: { segment: Segment }) {
   return (
@@ -11,13 +11,13 @@ export function SegmentCard({ segment }: { segment: Segment }) {
       <p className="mt-6 text-lg leading-relaxed">{segment.summary}</p>
       <ul className="mt-6 grid gap-2 border-t border-line pt-5 text-[15px] leading-relaxed text-body">
         {segment.challenges.map((challenge) => (
-          <li key={challenge} className="flex gap-2.5">
+          <li key={challenge.text} className="flex gap-2.5">
             <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-brand-violet" />
-            {challenge}
+            {challenge.text}
           </li>
         ))}
       </ul>
-      <Link href={`/segmentos#${segment.slug}`} className="mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-brand-violet hover:underline">
+      <Link href={segmentHref(segment.slug)} className="mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-brand-violet hover:underline">
         Como atendemos {segment.title}
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>

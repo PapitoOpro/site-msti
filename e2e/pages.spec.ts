@@ -3,7 +3,10 @@ import { expect, test } from "@playwright/test";
 const routes = [
   { path: "/", heading: /Tecnologia que conecta negócios/ },
   { path: "/solucoes", heading: /Tudo conectado/ },
-  { path: "/segmentos", heading: /ritmo de cada operação/ },
+  { path: "/segmentos", heading: /Cada operação tem o seu ritmo/ },
+  { path: "/segmentos/food-service", heading: /Do salão à cozinha/ },
+  { path: "/segmentos/fast-food", heading: /Velocidade no pico/ },
+  { path: "/segmentos/varejo", heading: /Venda, estoque e gestão/ },
   { path: "/empresa", heading: /Conectar tecnologia/ },
   { path: "/contato", heading: /Conte qual desafio/ },
 ];

@@ -1,61 +1,57 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
-import { Section } from "@/components/ui/section";
-import { segments } from "@/config/segments";
-import { getSolution } from "@/config/solutions";
+import { SolutionFinder } from "@/components/solution-finder";
+import { Section, SectionHeading } from "@/components/ui/section";
+import { segmentHref, segments } from "@/config/segments";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Segmentos",
-  description: "Tecnologia integrada para Food Service, Fast Food e varejo.",
+  description: "Tecnologia integrada para food service, fast food e varejo.",
   path: "/segmentos",
 });
-
-function DetailList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div>
-      <h3 className="text-sm font-bold">{title}</h3>
-      <ul className="mt-2 grid gap-1.5 text-[15px] leading-relaxed text-body">
-        {items.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-brand-violet" />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export default function SegmentsPage() {
   return (
     <main>
       <PageHero
         eyebrow="Segmentos"
-        title="Tecnologia no ritmo de cada operação."
-        description="Cada segmento possui desafios próprios. Por isso, buscamos soluções coerentes com a rotina e os objetivos de cada negócio."
+        title="Cada operação tem o seu ritmo."
+        description="Food service e fast food são o nosso foco, com a mesma abordagem integrada para o varejo. Escolha o segmento mais próximo da sua operação."
       />
       <Section>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <ul className="border-t border-line">
           {segments.map((segment) => (
-            <article key={segment.slug} id={segment.slug} className="flex scroll-mt-24 flex-col gap-6 border border-line p-8">
-              <segment.icon className="size-8 text-brand-violet" aria-hidden="true" />
-              <div>
-                <h2 className="text-[28px] font-bold">{segment.title}</h2>
-                <p className="mt-2 text-sm text-body">{segment.audience.join(" · ")}</p>
-              </div>
-              <DetailList title="Desafios comuns" items={segment.challenges} />
-              <DetailList title="Soluções aplicáveis" items={segment.solutions.map((slug) => getSolution(slug).title)} />
-              <DetailList title="Benefícios" items={segment.benefits} />
-              <DetailList title="Possibilidades de integração" items={segment.integrations} />
-              <Link href="/contato" className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-violet hover:underline">
-                Conversar sobre {segment.title} <ArrowRight size={17} aria-hidden="true" />
+            <li key={segment.slug} className="border-b border-line">
+              <Link
+                href={segmentHref(segment.slug)}
+                className="group grid gap-4 py-8 md:grid-cols-[auto_16rem_1fr_auto] md:items-center md:gap-10"
+              >
+                <segment.icon className="size-8 text-brand-violet" aria-hidden="true" />
+                <h2 className="type-display text-[clamp(2rem,3.5vw,2.75rem)] leading-none group-hover:text-brand-violet">{segment.title}</h2>
+                <div>
+                  <p className="text-lg leading-relaxed">{segment.summary}</p>
+                  <p className="mt-1 text-body">{segment.audience.join(", ")}</p>
+                </div>
+                <span className="inline-flex items-center gap-2 font-semibold text-brand-violet">
+                  Ver segmento <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
+      <Section tone="ice" labelledBy="encontre-titulo">
+        <SectionHeading
+          id="encontre-titulo"
+          title="Encontre soluções para a sua operação."
+          description="Escolha o segmento e o desafio que mais pesa hoje para ver por onde começar."
+        />
+        <SolutionFinder />
+      </Section>
+      <CtaBanner eyebrow="Outro tipo de operação?" title="Conte como o seu negócio funciona." label="Conversar sobre minha operação" />
     </main>
   );
 }

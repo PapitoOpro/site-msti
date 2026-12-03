@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { ContactFormWithParams } from "@/components/contact/contact-form-with-params";
 import { PageHero } from "@/components/page-hero";
 import { Eyebrow, Section } from "@/components/ui/section";
 import { PENDING_LABEL, siteConfig, whatsappHref } from "@/config/site";
@@ -55,7 +57,9 @@ export default function ContactPage() {
               <Channel label="Telefone" value={contact.phone} href={contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : null} />
             </div>
           </aside>
-          <ContactForm fallbackHref={fallback?.href ?? null} fallbackLabel={fallback?.label ?? null} />
+          <Suspense fallback={<ContactForm fallbackHref={fallback?.href ?? null} fallbackLabel={fallback?.label ?? null} />}>
+            <ContactFormWithParams fallbackHref={fallback?.href ?? null} fallbackLabel={fallback?.label ?? null} />
+          </Suspense>
         </div>
       </Section>
     </main>

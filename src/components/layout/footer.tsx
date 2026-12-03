@@ -46,7 +46,7 @@ export function Footer() {
           <ul className="grid gap-3 text-sm">
             {solutions.slice(0, 5).map((solution) => (
               <li key={solution.slug}>
-                <Link href="/solucoes" className="transition-colors hover:text-white">
+                <Link href={`/solucoes#${solution.slug}`} className="transition-colors hover:text-white">
                   {solution.shortTitle}
                 </Link>
               </li>
