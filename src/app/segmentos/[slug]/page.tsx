@@ -55,11 +55,18 @@ export default async function SegmentPage({ params }: PageProps<"/segmentos/[slu
         </Container>
       </section>
 
-      <Section labelledBy="desafios-titulo">
-        <SectionHeading id="desafios-titulo" title="Desafios comuns e por onde resolver." />
-        <ol className="border-t border-line">
+      <Section labelledBy="desafios-titulo" backdrop>
+        <SectionHeading id="desafios-titulo" eyebrow="Desafios" title="Desafios comuns e por onde resolver." />
+        <ol className="grid gap-4">
           {segment.challenges.map((challenge, index) => (
-            <li key={challenge.text} className="grid gap-4 border-b border-line py-7 md:grid-cols-[1fr_1fr_auto] md:items-center md:gap-10">
+            <li
+              key={challenge.text}
+              data-pointer
+              className="spotlight-card group grid gap-5 border border-line bg-white/85 p-6 backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_24px_50px_rgb(38_0_89/0.10)] sm:p-8 md:grid-cols-[auto_1fr_1fr_auto] md:items-center md:gap-10"
+            >
+              <span className="type-display text-4xl text-brand-violet/25 transition-colors duration-300 group-hover:text-brand-violet">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <p className="type-display text-2xl leading-tight">{challenge.text}</p>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
                 {challenge.solutions.map((slug) => {
@@ -82,8 +89,8 @@ export default async function SegmentPage({ params }: PageProps<"/segmentos/[slu
         </ol>
       </Section>
 
-      <Section tone="ice" labelledBy="solucoes-titulo">
-        <SectionHeading id="solucoes-titulo" title="Soluções aplicáveis." />
+      <Section tone="ice" labelledBy="solucoes-titulo" backdrop>
+        <SectionHeading id="solucoes-titulo" eyebrow="Soluções" title="Soluções aplicáveis." />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {segment.solutions.map((slug) => {
             const solution = getSolution(slug);
@@ -102,27 +109,36 @@ export default async function SegmentPage({ params }: PageProps<"/segmentos/[slu
       </Section>
 
       <Section labelledBy="beneficios-titulo">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div data-pointer className="spotlight-card border border-line bg-white p-8 sm:p-10">
             <h2 id="beneficios-titulo" className="type-display text-3xl">
               Benefícios esperados
             </h2>
             <BulletList items={segment.benefits} className="mt-5 text-lg" />
           </div>
-          <div>
+          <div data-pointer className="bg-night relative isolate overflow-hidden p-8 text-white sm:p-10">
+            <TechBackdrop />
             <h2 className="type-display text-3xl">Possibilidades de integração</h2>
-            <BulletList items={segment.integrations} className="mt-5 text-lg" />
+            <BulletList items={segment.integrations} tone="dark" className="mt-5 text-lg" />
           </div>
         </div>
       </Section>
 
       <Section tone="ice" className="py-12 sm:py-14">
-        <p className="text-sm font-semibold text-body">Outros segmentos</p>
-        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+        <Eyebrow line>Outros segmentos</Eyebrow>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {others.map((item) => (
             <li key={item.slug}>
-              <Link href={segmentHref(item.slug)} className="type-display inline-flex items-center gap-2 text-2xl hover:text-brand-violet">
-                {item.title} <ArrowRight className="size-5" aria-hidden="true" />
+              <Link
+                href={segmentHref(item.slug)}
+                data-pointer
+                className="spotlight-card group flex items-center gap-5 border border-line bg-white p-5 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_rgb(38_0_89/0.10)]"
+              >
+                <span className="bg-night grid size-14 shrink-0 place-items-center text-[#d9adff] transition-colors duration-300 group-hover:bg-brand-violet">
+                  <item.icon className="size-6" aria-hidden="true" />
+                </span>
+                <span className="type-display flex-1 text-2xl">{item.title}</span>
+                <ArrowRight className="size-5 text-brand-violet transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </li>
           ))}

@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+import { Suspense, type ComponentType } from "react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { ContactFormWithParams } from "@/components/contact/contact-form-with-params";
 import { PageHero } from "@/components/page-hero";
@@ -12,17 +13,24 @@ export const metadata = pageMetadata({
   path: "/contato",
 });
 
-function Channel({ label, value, href }: { label: string; value: string | null; href: string | null }) {
+type ChannelProps = { label: string; value: string | null; href: string | null; icon: ComponentType<{ className?: string }> };
+
+function Channel({ label, value, href, icon: Icon }: ChannelProps) {
   return (
-    <div className="grid gap-1 border-b border-line py-4">
-      <span className="font-semibold">{label}</span>
-      {value && href ? (
-        <a href={href} className="text-brand-violet hover:underline" target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-          {value}
-        </a>
-      ) : (
-        <span className="text-body">{value ?? PENDING_LABEL}</span>
-      )}
+    <div data-pointer className="spotlight-card flex items-center gap-4 border border-line bg-white/85 p-4 backdrop-blur-sm">
+      <span aria-hidden="true" className="bg-night grid size-12 shrink-0 place-items-center text-[#d9adff]">
+        <Icon className="size-5" />
+      </span>
+      <div className="grid gap-0.5">
+        <span className="font-semibold">{label}</span>
+        {value && href ? (
+          <a href={href} className="text-brand-violet hover:underline" target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+            {value}
+          </a>
+        ) : (
+          <span className="text-body">{value ?? PENDING_LABEL}</span>
+        )}
+      </div>
     </div>
   );
 }
@@ -43,18 +51,23 @@ export default function ContactPage() {
         title="Conte qual desafio sua operação enfrenta."
         description="Informe o contexto da sua necessidade para iniciar uma conversa comercial."
       />
-      <Section>
+      <Section backdrop>
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <aside>
-            <Eyebrow>Canais de atendimento</Eyebrow>
+            <Eyebrow line>Canais de atendimento</Eyebrow>
             <h2 className="type-display mt-3 mb-4 text-4xl">Como podemos ajudar</h2>
             <p className="leading-relaxed text-body">
               Escolha o tipo de necessidade e compartilhe as informações disponíveis. Retornaremos pelo canal informado.
             </p>
-            <div className="mt-6">
-              <Channel label="WhatsApp" value={whatsapp ? "Iniciar conversa" : null} href={whatsapp} />
-              <Channel label="E-mail" value={contact.email} href={contact.email ? `mailto:${contact.email}` : null} />
-              <Channel label="Telefone" value={contact.phone} href={contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : null} />
+            <div className="mt-6 grid gap-3">
+              <Channel icon={MessageCircle} label="WhatsApp" value={whatsapp ? "Iniciar conversa" : null} href={whatsapp} />
+              <Channel icon={Mail} label="E-mail" value={contact.email} href={contact.email ? `mailto:${contact.email}` : null} />
+              <Channel
+                icon={Phone}
+                label="Telefone"
+                value={contact.phone}
+                href={contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, "")}` : null}
+              />
             </div>
           </aside>
           <Suspense fallback={<ContactForm fallbackHref={fallback?.href ?? null} fallbackLabel={fallback?.label ?? null} />}>

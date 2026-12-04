@@ -3,8 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { differentials, institutional, methodology } from "@/config/company";
+import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
+import { TechBackdrop } from "@/components/effects/tech-backdrop";
+import { MethodologySteps } from "@/components/home/methodology-steps";
+import { differentials, institutional } from "@/config/company";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -13,8 +15,12 @@ export const metadata = pageMetadata({
   path: "/empresa",
 });
 
-function DraftNote() {
-  return <span className="ml-2 align-middle text-xs font-semibold text-brand-purple">(texto sugerido, a validar)</span>;
+function DraftNote({ tone = "light" }: { tone?: "light" | "dark" }) {
+  return (
+    <span className={`ml-2 align-middle text-xs font-semibold ${tone === "dark" ? "text-white/70" : "text-brand-purple"}`}>
+      (texto sugerido, a validar)
+    </span>
+  );
 }
 
 export default function CompanyPage() {
@@ -28,15 +34,20 @@ export default function CompanyPage() {
         description="Uma integradora de soluções tecnológicas para o varejo, com foco em food service: sistemas, equipamentos, infraestrutura e serviços trabalhando como um só."
       />
 
-      <Section labelledBy="historia-titulo">
+      <Section labelledBy="historia-titulo" backdrop>
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <h2 id="historia-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
-            Nossa história
-          </h2>
+          <div>
+            <Eyebrow line className="mb-4">
+              Quem somos
+            </Eyebrow>
+            <h2 id="historia-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
+              Nossa história
+            </h2>
+          </div>
           {history ? (
             <p className="text-lg leading-[1.75] text-body">{history}</p>
           ) : (
-            <p className="self-start border border-dashed border-mist p-6 text-body">
+            <p className="self-start border border-dashed border-mist bg-white/85 p-6 text-body backdrop-blur-sm">
               <strong className="text-ink">Pendente:</strong> a história da empresa será incluída após validação das informações
               oficiais (fundação, trajetória e marcos).
             </p>
@@ -44,58 +55,57 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      <Section tone="ice">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="border-t-2 border-brand-violet pt-6">
-            <h2 className="text-lg font-semibold">
+      <Section>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div data-pointer className="bg-night relative isolate flex min-h-80 flex-col justify-between overflow-hidden p-8 text-white sm:p-10">
+            <TechBackdrop />
+            <h2 className="text-lg font-semibold text-[#d9adff]">
               Propósito
-              {purpose.draft ? <DraftNote /> : null}
+              {purpose.draft ? <DraftNote tone="dark" /> : null}
             </h2>
-            <p className="type-display mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1]">{purpose.text}</p>
+            <p className="type-display mt-10 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1]">{purpose.text}</p>
           </div>
-          <div className="border-t-2 border-brand-violet pt-6">
-            <h2 className="text-lg font-semibold">
+          <div data-pointer className="spotlight-card flex min-h-80 flex-col justify-between border border-line bg-ice p-8 sm:p-10">
+            <h2 className="text-lg font-semibold text-brand-violet">
               Visão
               {vision.draft ? <DraftNote /> : null}
             </h2>
-            <p className="type-display mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1]">{vision.text}</p>
+            <p className="type-display mt-10 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1]">{vision.text}</p>
           </div>
         </div>
       </Section>
 
-      <Section labelledBy="atuacao-titulo">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <h2 id="atuacao-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
-              Forma de atuação
-            </h2>
-            <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-body">
-              Toda implantação segue o mesmo caminho, do entendimento da operação ao acompanhamento.
-            </p>
-          </div>
-          <ol className="border-t border-line">
-            {methodology.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-line py-5">
-                <span className="type-display text-2xl text-brand-violet">{index + 1}</span>
-                <div>
-                  <h3 className="font-semibold">{step.title}</h3>
-                  <p className="mt-1 leading-relaxed text-body">{step.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <Section tone="ice" labelledBy="atuacao-titulo" backdrop>
+        <SectionHeading
+          id="atuacao-titulo"
+          eyebrow="Metodologia"
+          title="Forma de atuação"
+          description="Toda implantação segue o mesmo caminho, do entendimento da operação ao acompanhamento."
+          className="mb-14"
+        />
+        <MethodologySteps tone="light" />
       </Section>
 
-      <section aria-labelledby="compromisso-titulo" className="bg-brand-indigo py-18 text-white sm:py-26">
+      <section aria-labelledby="compromisso-titulo" data-pointer className="relative isolate overflow-hidden bg-brand-indigo py-18 text-white sm:py-26">
+        <TechBackdrop />
         <Container>
+          <Eyebrow tone="onDark" line className="mb-4">
+            Compromisso
+          </Eyebrow>
           <h2 id="compromisso-titulo" className="type-display max-w-[680px] text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
             Compromisso com tecnologia que funciona no dia a dia.
           </h2>
-          <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {differentials.map((item) => (
-              <div key={item.title} className="border-t border-white/25 pt-5">
-                <h3 className="text-lg font-semibold">{item.title}</h3>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {differentials.map((item, index) => (
+              <div
+                key={item.title}
+                data-pointer
+                className="spotlight-card group border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-[translate,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/25"
+              >
+                <span className="type-display text-3xl text-[#d9adff]/50 transition-colors duration-300 group-hover:text-[#d9adff]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-6 text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-white/75">{item.description}</p>
               </div>
             ))}
