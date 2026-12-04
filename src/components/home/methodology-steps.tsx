@@ -18,6 +18,10 @@ export function MethodologySteps() {
         aria-hidden="true"
         className="absolute top-[7px] left-[7px] h-[calc(100%-14px)] w-px origin-top bg-white/25 motion-safe:transition-transform motion-safe:duration-1100 motion-safe:ease-in-out motion-safe:group-data-[state=pending]/steps:scale-0 lg:top-[7px] lg:left-0 lg:h-px lg:w-full lg:origin-left"
       />
+      <span
+        aria-hidden="true"
+        className="steps-pulse absolute top-[4px] left-[4px] size-[7px] rounded-full bg-[#f3e0ff] shadow-[0_0_12px_3px_rgb(184_28_255/0.8)] lg:left-0"
+      />
       {methodology.map((step, index) => (
         <li
           key={step.title}

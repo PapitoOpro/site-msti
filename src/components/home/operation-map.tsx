@@ -6,6 +6,7 @@ import { useState, type CSSProperties } from "react";
 import { ecosystemNodes, type EcosystemNodeId } from "@/config/ecosystem";
 import { getSolution } from "@/config/solutions";
 import { cn } from "@/lib/cn";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 /* Geometria no viewBox 600×420. */
 const VIEW = { width: 600, height: 420 };
@@ -53,6 +54,8 @@ const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 export function OperationMap() {
   const [selected, setSelected] = useState<EcosystemNodeId>("integracao");
   const reduceMotion = useReducedMotion();
+  /* Pulsos contínuos só depois de hidratar e com movimento liberado. */
+  const animateFlow = useMediaQuery("(prefers-reduced-motion: no-preference)");
   const node = ecosystemNodes.find((item) => item.id === selected) ?? ecosystemNodes[0];
   const active = new Set(connections[selected]);
 
@@ -73,8 +76,8 @@ export function OperationMap() {
         className={cn(
           "absolute -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-card)] border px-[0.6em] text-center leading-tight font-semibold transition-colors duration-200",
           isSelected
-            ? "border-brand-violet bg-brand-violet text-white"
-            : "border-line bg-white text-ink hover:border-brand-violet/50 hover:text-brand-violet",
+            ? "border-brand-neon bg-brand-violet text-white shadow-[0_0_28px_rgb(184_28_255/0.55)]"
+            : "border-white/15 bg-[#1b0540]/85 text-white/90 backdrop-blur-sm hover:border-[#d9adff]/70 hover:text-white",
           className,
         )}
       >
@@ -99,7 +102,7 @@ export function OperationMap() {
             rx={10}
             fill="none"
             strokeDasharray="4 6"
-            className={cn("transition-colors duration-300", selected === "servicos" ? "stroke-brand-violet" : "stroke-mist/70")}
+            className={cn("transition-colors duration-300", selected === "servicos" ? "stroke-brand-neon" : "stroke-white/20")}
             strokeWidth={1.25}
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -111,7 +114,7 @@ export function OperationMap() {
               d={path.d}
               fill="none"
               strokeWidth={1.5}
-              className="stroke-mist/80"
+              className="stroke-white/15"
               initial={reduceMotion ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.45, delay: 0.3 + index * 0.18, ease: "easeInOut" }}
@@ -126,13 +129,38 @@ export function OperationMap() {
                 fill="none"
                 strokeWidth={2.5}
                 strokeLinecap="round"
-                className="stroke-brand-violet"
+                className="stroke-brand-neon"
                 initial={reduceMotion ? false : { pathLength: 0 }}
                 animate={{ pathLength: 1 }}
                 transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
               />
             ))}
-          <circle cx={300} cy={165} r={44} fill="none" className="stroke-brand-neon/25" strokeWidth={1} />
+          <circle cx={300} cy={165} r={44} fill="none" className="stroke-brand-neon/35" strokeWidth={1} />
+          {animateFlow ? (
+            <>
+              <circle cx={300} cy={165} r={44} fill="none" className="stroke-brand-neon" strokeWidth={1}>
+                <animate attributeName="r" values="44;74" dur="2.8s" begin="2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.6;0" dur="2.8s" begin="2s" repeatCount="indefinite" />
+              </circle>
+              {paths.map((path, index) => {
+                const isActive = active.has(path.id);
+                const dur = isActive ? "1.9s" : "3.4s";
+                const begin = `${2.1 + index * 0.37}s`;
+                return (
+                  <circle
+                    key={`${selected}-pulse-${path.id}`}
+                    r={isActive ? 3.2 : 2}
+                    opacity={0}
+                    className={isActive ? "fill-[#f3e0ff]" : "fill-white/50"}
+                    style={isActive ? { filter: "drop-shadow(0 0 5px #b81cff)" } : undefined}
+                  >
+                    <animateMotion path={path.d} dur={dur} begin={begin} repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur={dur} begin={begin} repeatCount="indefinite" />
+                  </circle>
+                );
+              })}
+            </>
+          ) : null}
         </svg>
 
         {(Object.keys(boxes) as Array<keyof typeof boxes>).map((id) => {
@@ -155,15 +183,15 @@ export function OperationMap() {
         )}
       </div>
 
-      <div aria-live="polite" className="mt-6 min-h-44 border-t border-line pt-5 sm:min-h-36">
+      <div aria-live="polite" className="mt-6 min-h-44 border-t border-white/15 pt-5 sm:min-h-36">
         <p className="type-display text-2xl leading-tight">{node.title}</p>
-        <p className="mt-2 max-w-[60ch] leading-relaxed text-body">{node.description}</p>
+        <p className="mt-2 max-w-[60ch] leading-relaxed text-white/70">{node.description}</p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
           {node.solutions.map((slug) => {
             const solution = getSolution(slug);
             return (
               <li key={slug}>
-                <Link href={`/solucoes#${slug}`} className="inline-flex items-center gap-1.5 text-brand-violet hover:underline">
+                <Link href={`/solucoes#${slug}`} className="inline-flex items-center gap-1.5 text-[#d9adff] hover:text-white hover:underline">
                   <solution.icon className="size-4" aria-hidden="true" />
                   {solution.title}
                 </Link>

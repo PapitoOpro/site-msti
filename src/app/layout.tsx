@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { OrganizationJsonLd } from "@/components/json-ld";
+import { PointerTracker } from "@/components/effects/pointer-tracker";
 import { getSiteUrl, siteConfig } from "@/config/site";
 
 const instrumentSans = Instrument_Sans({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <Footer />
         <WhatsAppButton />
+        <PointerTracker />
         <OrganizationJsonLd />
       </body>
     </html>

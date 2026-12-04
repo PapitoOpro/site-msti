@@ -3,31 +3,35 @@ import { ArrowRight, LifeBuoy } from "lucide-react";
 import { CtaBanner } from "@/components/cta-banner";
 import { MethodologySteps } from "@/components/home/methodology-steps";
 import { OperationMap } from "@/components/home/operation-map";
-import { SegmentsCarousel } from "@/components/home/segments-carousel";
+import { DifferentialArt } from "@/components/home/differential-art";
+import { LayersExplorer } from "@/components/home/layers-explorer";
+import { SegmentsGrid } from "@/components/home/segments-grid";
+import { AnimatedWords } from "@/components/effects/animated-words";
+import { TechBackdrop } from "@/components/effects/tech-backdrop";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { differentials } from "@/config/company";
-import { ecosystemLayers } from "@/config/ecosystem";
-import { getSolution } from "@/config/solutions";
+import { cn } from "@/lib/cn";
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-titulo" className="border-b border-line bg-ice/60">
+    <section aria-labelledby="hero-titulo" data-pointer className="bg-night relative isolate overflow-hidden border-b border-white/10 text-white">
+      <TechBackdrop />
       <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-24">
         <div>
           <h1 id="hero-titulo" className="type-display text-[clamp(3rem,7.2vw,5.75rem)] leading-[0.94] tracking-[-0.03em]">
-            Tecnologia que conecta negócios.
+            <AnimatedWords text="Tecnologia que conecta negócios." highlight="conecta" />
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-body sm:text-xl">
+          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-white/75 motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.22,1,0.36,1)_0.55s_both] sm:text-xl">
             Sistemas, equipamentos, infraestrutura e serviços integrados em um só fluxo, do atendimento à gestão. Para food
             service, fast food e varejo.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <ButtonLink href="/contato">
+          <div className="mt-9 flex flex-col gap-3 motion-safe:animate-[fade-up_0.8s_cubic-bezier(0.22,1,0.36,1)_0.7s_both] sm:flex-row sm:flex-wrap">
+            <ButtonLink href="/contato" variant="light">
               Conversar sobre minha operação <ArrowRight size={18} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/solucoes" variant="secondary">
+            <ButtonLink href="/solucoes" variant="outlineLight">
               Ver soluções
             </ButtonLink>
           </div>
@@ -43,39 +47,16 @@ function SolutionLayers() {
     <Section labelledBy="camadas-titulo">
       <SectionHeading
         id="camadas-titulo"
+        eyebrow="Ecossistema"
         title="Um parceiro para todas as camadas da operação."
         description="Cada camada depende da outra. Por isso tratamos processos, sistemas, equipamentos e infraestrutura como um projeto só."
       />
       <div>
-        <div className="border-t border-line">
-          {ecosystemLayers.map((layer) => (
-            <div key={layer.title} className="grid gap-4 border-b border-line py-6 md:grid-cols-[13rem_1fr] md:gap-8">
-              <div>
-                <h3 className="type-display text-2xl">{layer.title}</h3>
-                <p className="mt-1 text-sm text-body">{layer.description}</p>
-              </div>
-              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
-                {layer.solutions.map((slug) => {
-                  const solution = getSolution(slug);
-                  return (
-                    <li key={slug}>
-                      <Link href={`/solucoes#${slug}`} className="group flex gap-3">
-                        <solution.icon className="mt-0.5 size-5 shrink-0 text-brand-violet" aria-hidden="true" />
-                        <span>
-                          <span className="font-semibold group-hover:text-brand-violet group-hover:underline">{solution.title}</span>
-                          <span className="mt-1 block text-[15px] leading-relaxed text-body">{solution.description}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <LayersExplorer />
         <Link
           href="/solucoes#suporte"
-          className="group mt-4 flex items-start gap-4 border border-brand-violet/25 bg-ice p-6 md:grid md:grid-cols-[13rem_1fr] md:items-center md:gap-8"
+          data-pointer
+          className="spotlight-card group mt-6 flex items-start gap-4 border border-brand-violet/25 bg-ice p-6 md:grid md:grid-cols-[13rem_1fr] md:items-center md:gap-8"
         >
           <span className="flex items-center gap-3">
             <LifeBuoy className="size-6 shrink-0 text-brand-violet" aria-hidden="true" />
@@ -92,17 +73,31 @@ function SolutionLayers() {
 
 function Differentials() {
   return (
-    <Section labelledBy="diferenciais-titulo">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <SectionHeading id="diferenciais-titulo" title="O jeito de trabalhar também é parte da solução." className="mb-0" />
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {differentials.map((item) => (
-            <div key={item.title} className="border-t-2 border-brand-violet pt-5">
-              <h3 className="text-lg font-semibold">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-body">{item.description}</p>
-            </div>
-          ))}
-        </div>
+    <Section labelledBy="diferenciais-titulo" backdrop>
+      <SectionHeading id="diferenciais-titulo" eyebrow="Diferenciais" title="O jeito de trabalhar também é parte da solução." />
+      <div className="grid gap-4 md:grid-cols-3">
+        {differentials.map((item, index) => {
+          const wide = index === 0 || index === 3;
+          return (
+            <article
+              key={item.title}
+              data-pointer
+              className={cn(
+                "spotlight-card group flex flex-col gap-6 border border-line bg-white/85 p-5 backdrop-blur-sm transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_rgb(38_0_89/0.10)] sm:p-6",
+                wide && "md:col-span-2 md:grid md:grid-cols-[1fr_1.15fr] md:items-center md:gap-8 lg:min-h-80",
+              )}
+            >
+              <div className={cn(wide && "md:order-2 md:self-stretch")}>
+                <DifferentialArt kind={item.art} className={cn(wide && "md:h-full md:min-h-56")} />
+              </div>
+              <div className={cn(wide && "md:pl-2")}>
+                <span className="text-sm font-semibold text-brand-violet">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="type-display mt-2 text-2xl leading-tight">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-body">{item.description}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );
@@ -110,9 +105,13 @@ function Differentials() {
 
 function Methodology() {
   return (
-    <section aria-labelledby="metodologia-titulo" className="bg-brand-indigo py-18 text-white sm:py-26">
+    <section aria-labelledby="metodologia-titulo" data-pointer className="relative isolate overflow-hidden bg-brand-indigo py-18 text-white sm:py-26">
+      <TechBackdrop />
       <Container>
         <div className="mb-14 max-w-[680px]">
+          <Eyebrow tone="onDark" line className="mb-4">
+            Metodologia
+          </Eyebrow>
           <h2 id="metodologia-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
             Do diagnóstico ao acompanhamento.
           </h2>
@@ -131,14 +130,15 @@ export default function Home() {
     <main>
       <Hero />
       <SolutionLayers />
-      <Section tone="ice" labelledBy="segmentos-titulo" className="overflow-hidden">
+      <Section tone="ice" labelledBy="segmentos-titulo" backdrop>
         <SectionHeading
           id="segmentos-titulo"
+          eyebrow="Segmentos"
           title="Cada operação tem o seu ritmo."
           description="Food service e fast food são o nosso foco, com a mesma abordagem integrada para o varejo."
           className="mb-0"
         />
-        <SegmentsCarousel />
+        <SegmentsGrid />
       </Section>
       <Differentials />
       <Methodology />

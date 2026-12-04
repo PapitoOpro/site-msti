@@ -2,21 +2,28 @@
  * Forma de atuação. São compromissos de trabalho, não números ou resultados.
  * Revisar com a empresa antes da publicação.
  */
-export const differentials: readonly { title: string; description: string }[] = [
+/** Ilustração animada de cada diferencial na home. */
+export type DifferentialArt = "hub" | "process" | "onsite" | "monitor";
+
+export const differentials: readonly { title: string; description: string; art: DifferentialArt }[] = [
   {
     title: "Um responsável pela integração",
+    art: "hub",
     description: "Sistemas, equipamentos e rede tratados em conjunto, com um único ponto de contato para a operação.",
   },
   {
     title: "Processo antes do equipamento",
+    art: "process",
     description: "Primeiro entendemos como a operação funciona; depois indicamos a tecnologia que faz sentido para ela.",
   },
   {
     title: "Implantação no ambiente real",
+    art: "onsite",
     description: "Configuração, testes e treinamento feitos onde a equipe trabalha, com a rotina do negócio em mente.",
   },
   {
     title: "Acompanhamento depois da entrada em operação",
+    art: "monitor",
     description: "Suporte próximo para ajustar a solução conforme o negócio cresce e muda.",
   },
 ];
