@@ -108,7 +108,7 @@ export function ContactForm({ fallbackHref, fallbackLabel, prefill }: ContactFor
   const isSuccess = result?.status === "success";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="border border-line p-5 sm:p-8" aria-describedby="contato-obrigatorios">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="relative border border-line border-t-2 border-t-brand-violet bg-white/90 p-5 shadow-[0_30px_80px_rgb(38_0_89/0.08)] backdrop-blur-sm sm:p-8" aria-describedby="contato-obrigatorios">
       <p id="contato-obrigatorios" className="mb-6 text-sm text-body">
         Campos marcados com * são obrigatórios.
       </p>

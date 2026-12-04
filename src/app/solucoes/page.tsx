@@ -25,9 +25,10 @@ export default function SolutionsPage() {
         <SolutionExplorer />
       </Section>
 
-      <Section tone="ice" labelledBy="encontre-titulo">
+      <Section tone="ice" labelledBy="encontre-titulo" backdrop>
         <SectionHeading
           id="encontre-titulo"
+          eyebrow="Por onde começar"
           title="Não sabe por onde começar?"
           description="Escolha o segmento e o desafio que mais pesa hoje. Mostramos as soluções mais indicadas para começar a conversa."
         />

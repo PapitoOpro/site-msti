@@ -4,6 +4,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion, type Variants } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { BulletList } from "@/components/bullet-list";
+import { TechBackdrop } from "@/components/effects/tech-backdrop";
 import { ecosystemLayers } from "@/config/ecosystem";
 import { getSolution, solutions, type Solution, type SolutionSlug } from "@/config/solutions";
 import { replaceHash, useLocationHash } from "@/lib/use-location-hash";
@@ -189,7 +190,8 @@ export function SolutionExplorer() {
             id={PANEL_ID}
             role="region"
             aria-labelledby={PANEL_TITLE_ID}
-            className="sticky top-28 min-h-[30rem] overflow-hidden border border-line bg-white p-10 xl:p-12"
+            data-pointer
+            className="sticky top-28 min-h-[30rem] overflow-hidden border border-line bg-white shadow-[0_30px_80px_rgb(38_0_89/0.08)]"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -199,17 +201,23 @@ export function SolutionExplorer() {
                 exit="leave"
                 variants={panelVariants}
               >
-                <motion.span variants={blockVariants} className="grid size-14 place-items-center bg-ice text-brand-violet">
-                  <active.icon className="size-7" aria-hidden="true" />
-                </motion.span>
-                <motion.p
-                  variants={blockVariants}
-                  id={PANEL_TITLE_ID}
-                  className="type-display mt-6 text-[clamp(2rem,3.2vw,2.75rem)] leading-none"
-                >
-                  {active.title}
-                </motion.p>
-                <motion.div variants={blockVariants} className="mt-4">
+                <div className="bg-night relative isolate overflow-hidden px-10 pt-10 pb-9 text-white xl:px-12">
+                  <TechBackdrop />
+                  <motion.span
+                    variants={blockVariants}
+                    className="grid size-14 place-items-center border border-white/15 bg-white/10 text-[#d9adff] shadow-[0_0_30px_rgb(184_28_255/0.35)]"
+                  >
+                    <active.icon className="size-7" aria-hidden="true" />
+                  </motion.span>
+                  <motion.p
+                    variants={blockVariants}
+                    id={PANEL_TITLE_ID}
+                    className="type-display mt-6 text-[clamp(2rem,3.2vw,2.75rem)] leading-none"
+                  >
+                    {active.title}
+                  </motion.p>
+                </div>
+                <motion.div variants={blockVariants} className="p-10 xl:p-12">
                   <SolutionDetails solution={active} onSelect={jumpTo} />
                 </motion.div>
               </motion.div>
