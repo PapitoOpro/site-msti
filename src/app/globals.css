@@ -64,3 +64,187 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Superfícies "tech" ---------- */
+/* --spot-x/--spot-y vêm do PointerTracker (posição do cursor no elemento com data-pointer). */
+
+@utility bg-night {
+  background-color: #12002b;
+  background-image: radial-gradient(55% 60% at 82% 18%, rgb(74 0 168 / 0.55), transparent 70%);
+}
+
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 80% at 60% 35%, #000 25%, transparent 100%);
+}
+
+@utility tech-grid-glow {
+  background-image:
+    linear-gradient(to right, rgb(184 28 255 / 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(184 28 255 / 0.6) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(260px circle at var(--spot-x, 72%) var(--spot-y, 32%), #000, transparent 75%);
+}
+
+/* Card com luz que segue o cursor e borda que acende perto dele. */
+@utility spotlight-card {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+
+  &::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(184 28 255 / 0.08), transparent 65%);
+  }
+
+  &::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(184 28 255 / 0.9), transparent 70%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) {
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pulso que percorre a linha da metodologia depois que ela se desenha. */
+@keyframes travel-y {
+  0% { top: 7px; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { top: calc(100% - 14px); opacity: 0; }
+}
+
+@keyframes travel-x {
+  0% { left: 0; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.steps-pulse {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="revealed"] > .steps-pulse {
+    display: block;
+    animation: travel-y 3.6s ease-in-out 1.6s infinite both;
+  }
+
+  @media (width >= 64rem) {
+    [data-state="revealed"] > .steps-pulse {
+      animation-name: travel-x;
+    }
+  }
+}
+
+/* Versão clara do grid, para seções brancas e gelo. */
+@utility tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(74 0 168 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 0 168 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 100%);
+}
+
+@utility tech-grid-light-glow {
+  background-image:
+    linear-gradient(to right, rgb(74 0 168 / 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 0 168 / 0.3) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(240px circle at var(--spot-x, -50%) var(--spot-y, -50%), #000, transparent 75%);
+}
+
+/* Malha das placas da pilha 3D de camadas. */
+@utility plate-grid {
+  background-image:
+    linear-gradient(to right, rgb(74 0 168 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 0 168 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility plate-grid-active {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Ilustrações dos diferenciais ---------- */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes step-on {
+  0%, 100% { opacity: 0.25; }
+  20%, 55% { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  12%, 85% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes art-ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes along-path {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art-flow { animation: dash-flow 1.1s linear infinite; }
+  .art-step { animation: step-on 3.2s ease-in-out infinite both; }
+  .art-pop { transform-box: fill-box; transform-origin: center; animation: pop-in 4s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+  .art-travel { animation: along-path 3.6s ease-in-out infinite alternate; }
+  .art-ping { transform-box: fill-box; transform-origin: center; animation: art-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+}

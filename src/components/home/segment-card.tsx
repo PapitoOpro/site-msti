@@ -4,8 +4,8 @@ import { segmentHref, type Segment } from "@/config/segments";
 
 export function SegmentCard({ segment }: { segment: Segment }) {
   return (
-    <article className="flex h-full flex-col border border-line bg-white p-7 sm:p-9">
-      <segment.icon className="size-8 text-brand-violet" aria-hidden="true" />
+    <article data-pointer className="spotlight-card group flex h-full flex-col border border-line bg-white p-7 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_rgb(38_0_89/0.12)] sm:p-9">
+      <segment.icon className="size-8 text-brand-violet transition-transform duration-300 ease-out group-hover:scale-110" aria-hidden="true" />
       <h3 className="type-display mt-10 text-[clamp(2rem,3.4vw,2.75rem)] leading-none">{segment.title}</h3>
       <p className="mt-3 text-body">{segment.audience.join(", ")}</p>
       <p className="mt-6 text-lg leading-relaxed">{segment.summary}</p>
@@ -19,7 +19,7 @@ export function SegmentCard({ segment }: { segment: Segment }) {
       </ul>
       <Link href={segmentHref(segment.slug)} className="mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-brand-violet hover:underline">
         Como atendemos {segment.title}
-        <ArrowRight className="size-4" aria-hidden="true" />
+        <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1" aria-hidden="true" />
       </Link>
     </article>
   );

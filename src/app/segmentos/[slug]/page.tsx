@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { BulletList } from "@/components/bullet-list";
 import { CtaBanner } from "@/components/cta-banner";
 import { Container } from "@/components/ui/container";
+import { TechBackdrop } from "@/components/effects/tech-backdrop";
 import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { getSegment, segmentHref, segments } from "@/config/segments";
 import { getSolution } from "@/config/solutions";
@@ -28,24 +29,25 @@ export default async function SegmentPage({ params }: PageProps<"/segmentos/[slu
 
   return (
     <main>
-      <section className="border-b border-line bg-ice/60 py-16 sm:py-20">
+      <section data-pointer className="bg-night relative isolate overflow-hidden border-b border-white/10 py-16 text-white sm:py-20">
+        <TechBackdrop />
         <Container>
-          <nav aria-label="Trilha" className="text-sm text-body">
-            <Link href="/segmentos" className="hover:text-brand-violet hover:underline">
+          <nav aria-label="Trilha" className="text-sm text-white/70">
+            <Link href="/segmentos" className="hover:text-white hover:underline">
               Segmentos
             </Link>
             <span aria-hidden="true"> / </span>
             <span aria-current="page">{segment.title}</span>
           </nav>
           <div className="mt-8 flex items-center gap-3">
-            <segment.icon className="size-7 text-brand-violet" aria-hidden="true" />
-            <Eyebrow>{segment.title}</Eyebrow>
+            <segment.icon className="size-7 text-[#d9adff]" aria-hidden="true" />
+            <Eyebrow tone="onDark">{segment.title}</Eyebrow>
           </div>
           <h1 className="type-display mt-4 max-w-[860px] text-[clamp(2.75rem,6.5vw,5rem)] leading-[0.98]">{segment.headline}</h1>
-          <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-body">{segment.summary}</p>
+          <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-white/75">{segment.summary}</p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tipos de operação">
             {segment.audience.map((item) => (
-              <li key={item} className="rounded-full border border-line bg-white px-3 py-1 text-sm">
+              <li key={item} className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm text-white/90">
                 {item}
               </li>
             ))}
@@ -87,8 +89,9 @@ export default async function SegmentPage({ params }: PageProps<"/segmentos/[slu
             const solution = getSolution(slug);
             return (
               <li key={slug}>
-                <Link href={`/solucoes#${slug}`} className="group flex h-full flex-col border border-line bg-white p-6 transition-colors hover:border-brand-violet/40">
-                  <solution.icon className="size-6 text-brand-violet" aria-hidden="true" />
+                <Link href={`/solucoes#${slug}`} data-pointer
+                  className="spotlight-card group flex h-full flex-col border border-line bg-white p-6 transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_rgb(38_0_89/0.12)]">
+                  <solution.icon className="size-6 text-brand-violet transition-transform duration-300 ease-out group-hover:scale-110" aria-hidden="true" />
                   <h3 className="type-display mt-8 text-xl group-hover:text-brand-violet">{solution.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-body">{solution.description}</p>
                 </Link>
