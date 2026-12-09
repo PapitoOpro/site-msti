@@ -30,6 +30,7 @@ export type SiteConfig = {
   social: { label: string; href: string | null }[];
   navigation: NavItem[];
   primaryCta: NavItem;
+  technicalArea: NavItem;
 };
 
 export const siteConfig: SiteConfig = {
