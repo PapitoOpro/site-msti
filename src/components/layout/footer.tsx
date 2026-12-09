@@ -81,7 +81,12 @@ export function Footer() {
           <span>
             © <CurrentYear /> {name}
           </span>
-          <span>Todos os direitos reservados</span>
+          <span className="flex gap-4">
+            <span>Todos os direitos reservados</span>
+            <a href={siteConfig.technicalArea.href} rel="nofollow" className="transition-colors hover:text-white">
+              {siteConfig.technicalArea.label}
+            </a>
+          </span>
         </Container>
       </div>
     </footer>

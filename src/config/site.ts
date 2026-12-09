@@ -30,6 +30,7 @@ export type SiteConfig = {
   social: { label: string; href: string | null }[];
   navigation: NavItem[];
   primaryCta: NavItem;
+  technicalArea: NavItem;
 };
 
 export const siteConfig: SiteConfig = {
@@ -61,6 +62,8 @@ export const siteConfig: SiteConfig = {
     { label: "Contato", href: "/contato" },
   ],
   primaryCta: { label: "Solicitar contato", href: "/contato" },
+  /** Login da equipe (painel e ferramentas); link discreto no rodapé. */
+  technicalArea: { label: "Área técnica", href: "https://tecnico.mstiautomacao.com.br" },
 };
 
 export const PENDING_LABEL = "A configurar";
