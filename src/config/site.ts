@@ -50,7 +50,7 @@ export const siteConfig: SiteConfig = {
     address: null,
   },
   social: [
-    { label: "Instagram", href: null },
+    { label: "Instagram", href: "https://www.instagram.com/mstidobrasil/" },
     { label: "LinkedIn", href: null },
     { label: "Facebook", href: null },
   ],
