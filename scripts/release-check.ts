@@ -6,6 +6,8 @@
 import { siteConfig } from "../src/config/site.ts";
 import { institutional } from "../src/config/company.ts";
 import { smtpEnvSchema } from "../src/lib/smtp.ts";
+import { instagramSelection } from "../src/config/instagram.ts";
+import { readToken } from "../src/lib/instagram-media.ts";
 
 type Check = { item: string; ok: boolean; hint: string };
 
@@ -54,6 +56,16 @@ function smtpCheck(): Check {
   };
 }
 
+/** Só exige token quando há publicações escolhidas para o carrossel. */
+async function instagramCheck(): Promise<Check> {
+  const ok = instagramSelection.length === 0 || (await readToken()) !== null;
+  return {
+    item: "Token do Instagram",
+    ok,
+    hint: "INSTAGRAM_ACCESS_TOKEN (ou o arquivo de INSTAGRAM_TOKEN_FILE); depois validar com npm run instagram -- check",
+  };
+}
+
 function print(title: string, checks: Check[]): number {
   console.log(`\n${title}`);
   for (const check of checks) {
@@ -62,7 +74,7 @@ function print(title: string, checks: Check[]): number {
   return checks.filter((check) => !check.ok).length;
 }
 
-const pending = print("Conteúdo", contentChecks()) + print("Ambiente", [siteUrlCheck(), smtpCheck()]);
+const pending = print("Conteúdo", contentChecks()) + print("Ambiente", [siteUrlCheck(), smtpCheck(), await instagramCheck()]);
 
 if (pending > 0) {
   console.log(`\n${pending} pendência(s). Não publicar até resolver.`);

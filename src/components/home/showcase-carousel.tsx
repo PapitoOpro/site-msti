@@ -12,8 +12,9 @@ import {
   type MotionValue,
   type PanInfo,
 } from "motion/react";
-import { useCallback, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { showcaseSlides, type ShowcaseSlide } from "@/config/showcase";
+import { useCallback, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import type { InstagramPost } from "@/config/instagram";
+import { buildShowcase, featureSlides, type ShowcaseSlide } from "@/config/showcase";
 import { cn } from "@/lib/cn";
 
 /** Distância circular até o centro, em cartões, no intervalo [-n/2, n/2). */
@@ -133,14 +134,17 @@ function Slide({ slide, index, total, position, active, onSelect }: SlideProps) 
 }
 
 /** Coverflow infinito: arrastar, setas do teclado, botões ou clique no cartão lateral. */
-export function ShowcaseCarousel({ slides = showcaseSlides }: { slides?: readonly ShowcaseSlide[] }) {
+const NO_POSTS: readonly InstagramPost[] = [];
+
+export function ShowcaseCarousel({ posts = NO_POSTS }: { posts?: readonly InstagramPost[] }) {
+  const slides = useMemo(() => buildShowcase(featureSlides, posts), [posts]);
   const total = slides.length;
   const position = useMotionValue(0);
   const target = useRef(0);
   const dragStart = useRef(0);
   const dragged = useRef(false);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const [rawActive, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
 
   const goTo = useCallback(
@@ -188,6 +192,8 @@ export function ShowcaseCarousel({ slides = showcaseSlides }: { slides?: readonl
   };
 
   if (total === 0) return null;
+  // A lista pode mudar entre renderizações (cache do Instagram renovado); o índice sempre cai dentro dela.
+  const active = mod(rawActive, total);
   const current = slides[active];
 
   return (

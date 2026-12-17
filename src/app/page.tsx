@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, LifeBuoy } from "lucide-react";
 import { CtaBanner } from "@/components/cta-banner";
 import { MethodologySteps } from "@/components/home/methodology-steps";
@@ -14,6 +15,7 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { differentials } from "@/config/company";
 import { cn } from "@/lib/cn";
+import { getSelectedInstagramPosts } from "@/lib/instagram";
 
 function Hero() {
   return (
@@ -72,6 +74,11 @@ function SolutionLayers() {
   );
 }
 
+async function ShowcaseWithPosts() {
+  const posts = await getSelectedInstagramPosts();
+  return <ShowcaseCarousel posts={posts} />;
+}
+
 function Showcase() {
   return (
     <section aria-labelledby="vitrine-titulo" data-pointer className="bg-night relative isolate overflow-hidden py-18 text-white sm:py-26">
@@ -89,7 +96,9 @@ function Showcase() {
           </p>
         </div>
       </Container>
-      <ShowcaseCarousel />
+      <Suspense fallback={<ShowcaseCarousel />}>
+        <ShowcaseWithPosts />
+      </Suspense>
     </section>
   );
 }
