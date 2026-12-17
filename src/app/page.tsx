@@ -6,6 +6,7 @@ import { OperationMap } from "@/components/home/operation-map";
 import { DifferentialArt } from "@/components/home/differential-art";
 import { LayersExplorer } from "@/components/home/layers-explorer";
 import { SegmentsGrid } from "@/components/home/segments-grid";
+import { ShowcaseCarousel } from "@/components/home/showcase-carousel";
 import { AnimatedWords } from "@/components/effects/animated-words";
 import { TechBackdrop } from "@/components/effects/tech-backdrop";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -71,6 +72,28 @@ function SolutionLayers() {
   );
 }
 
+function Showcase() {
+  return (
+    <section aria-labelledby="vitrine-titulo" data-pointer className="bg-night relative isolate overflow-hidden py-18 text-white sm:py-26">
+      <TechBackdrop />
+      <Container>
+        <div className="mb-10 max-w-[680px]">
+          <Eyebrow tone="onDark" line className="mb-4">
+            Na prática
+          </Eyebrow>
+          <h2 id="vitrine-titulo" className="type-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02]">
+            Do projeto ao dia a dia da operação.
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-white/75">
+            O que entregamos em cada frente e como isso aparece nas operações que acompanhamos.
+          </p>
+        </div>
+      </Container>
+      <ShowcaseCarousel />
+    </section>
+  );
+}
+
 function Differentials() {
   return (
     <Section labelledBy="diferenciais-titulo" backdrop>
@@ -130,6 +153,7 @@ export default function Home() {
     <main>
       <Hero />
       <SolutionLayers />
+      <Showcase />
       <Section tone="ice" labelledBy="segmentos-titulo" backdrop>
         <SectionHeading
           id="segmentos-titulo"
