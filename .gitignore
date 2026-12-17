@@ -56,3 +56,6 @@ next-env.d.ts
 .mcp.json
 .copilot/
 .gemini/
+
+# Token renovado do Instagram
+.data/

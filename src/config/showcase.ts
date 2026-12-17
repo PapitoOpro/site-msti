@@ -1,28 +1,13 @@
 import type { LucideIcon } from "lucide-react";
+import type { InstagramPost } from "./instagram";
 import { solutions } from "./solutions";
 
-/**
- * Carrossel da home: o que a empresa entrega, intercalado com publicações do Instagram.
- *
- * Publicações: coloque a imagem em /public/instagram (proporção 4:5, ex.: 1080×1350) e acrescente a entrada abaixo.
- * Lista vazia = pendente; o carrossel mostra só as soluções.
- */
-export type InstagramPost = {
-  /** Caminho em /public, ex.: "/instagram/implantacao-loja.jpg". */
-  image: string;
-  /** Descrição da imagem para leitores de tela. */
-  alt: string;
-  /** Link da publicação, ex.: "https://www.instagram.com/p/XXXX/". */
-  href: string;
-};
-
-export const instagramPosts: readonly InstagramPost[] = [];
-
+/** Carrossel da home: o que a empresa entrega, intercalado com publicações escolhidas do Instagram (src/config/instagram.ts). */
 export type ShowcaseSlide =
   | { kind: "feature"; id: string; title: string; description: string; icon: LucideIcon; href: string }
   | ({ kind: "instagram"; id: string } & InstagramPost);
 
-const featureSlides: ShowcaseSlide[] = solutions.map((solution) => ({
+export const featureSlides: readonly ShowcaseSlide[] = solutions.map((solution) => ({
   kind: "feature",
   id: solution.slug,
   title: solution.title,
@@ -43,5 +28,3 @@ export function buildShowcase(features: readonly ShowcaseSlide[], posts: readonl
   for (const post of queue) slides.push({ kind: "instagram", id: post.href, ...post });
   return slides;
 }
-
-export const showcaseSlides: readonly ShowcaseSlide[] = buildShowcase(featureSlides, instagramPosts);

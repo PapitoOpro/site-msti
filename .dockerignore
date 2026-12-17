@@ -8,3 +8,6 @@ playwright-report
 e2e
 Dockerfile
 .dockerignore
+
+# Token renovado do Instagram
+.data/
